@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - Custom Study Planner Creator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Page 1: Template Selection -->
+    <div id="page-selection" class="page active">
+        <div class="hero-section">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+            
+            <div class="hero-content">
+                <h1 class="main-title">
+                    <span class="title-line">Create Your</span>
+                    <span class="title-line highlight">Perfect Study Plan</span>
+                </h1>
+                <p class="subtitle">Choose from professionally designed templates and customize to your needs</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="categories-grid">
+                <!-- Daily Planner Category -->
+                <div class="category-card" data-category="daily">
+                    <div class="category-header">
+                        <div class="category-icon">📅</div>
+                        <h2>Daily Planner</h2>
+                        <p>Hour-by-hour study schedules</p>
+                    </div>
+                    <div class="templates-preview">
+                        <div class="template-thumb" data-template="daily-minimal">
+                            <div class="thumb-content">
+                                <h4>Minimal Focus</h4>
+                                <div class="thumb-preview">
+                                    <div class="preview-line short"></div>
+                                    <div class="preview-line"></div>
+                                    <div class="preview-line medium"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-thumb" data-template="daily-colorful">
+                            <div class="thumb-content">
+                                <h4>Colorful Grid</h4>
+                                <div class="thumb-preview colorful">
+                                    <div class="preview-box blue"></div>
+                                    <div class="preview-box green"></div>
+                                    <div class="preview-box purple"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-thumb" data-template="daily-modern">
+                            <div class="thumb-content">
+                                <h4>Modern Edge</h4>
+                                <div class="thumb-preview modern">
+                                    <div class="preview-card"></div>
+                                    <div class="preview-card"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Planner Category -->
+                <div class="category-card" data-category="weekly">
+                    <div class="category-header">
+                        <div class="category-icon">📊</div>
+                        <h2>Weekly Planner</h2>
+                        <p>7-day study overview</p>
+                    </div>
+                    <div class="templates-preview">
+                        <div class="template-thumb" data-template="weekly-classic">
+                            <div class="thumb-content">
+                                <h4>Classic Grid</h4>
+                                <div class="thumb-preview grid">
+                                    <div class="grid-cell"></div>
+                                    <div class="grid-cell"></div>
+                                    <div class="grid-cell"></div>
+                                    <div class="grid-cell"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-thumb" data-template="weekly-timeline">
+                            <div class="thumb-content">
+                                <h4>Timeline View</h4>
+                                <div class="thumb-preview timeline">
+                                    <div class="timeline-dot"></div>
+                                    <div class="timeline-line"></div>
+                                    <div class="timeline-dot"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-thumb" data-template="weekly-compact">
+                            <div class="thumb-content">
+                                <h4>Compact List</h4>
+                                <div class="thumb-preview compact">
+                                    <div class="compact-line"></div>
+                                    <div class="compact-line"></div>
+                                    <div class="compact-line"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Planner Category -->
+                <div class="category-card" data-category="monthly">
+                    <div class="category-header">
+                        <div class="category-icon">📆</div>
+                        <h2>Monthly Planner</h2>
+                        <p>Long-term planning</p>
+                    </div>
+                    <div class="templates-preview">
+                        <div class="template-thumb" data-template="monthly-calendar">
+                            <div class="thumb-content">
+                                <h4>Calendar View</h4>
+                                <div class="thumb-preview calendar">
+                                    <div class="cal-row">
+                                        <div class="cal-cell"></div>
+                                        <div class="cal-cell"></div>
+                                        <div class="cal-cell"></div>
+                                        <div class="cal-cell"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-thumb" data-template="monthly-goals">
+                            <div class="thumb-content">
+                                <h4>Goals Tracker</h4>
+                                <div class="thumb-preview goals">
+                                    <div class="goal-bar"></div>
+                                    <div class="goal-bar short"></div>
+                                    <div class="goal-bar medium"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-thumb" data-template="monthly-minimal">
+                            <div class="thumb-content">
+                                <h4>Minimal Month</h4>
+                                <div class="thumb-preview minimal">
+                                    <div class="minimal-block"></div>
+                                    <div class="minimal-block"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Planner Category -->
+                <div class="category-card" data-category="custom">
+                    <div class="category-header">
+                        <div class="category-icon">✨</div>
+                        <h2>Custom Planner</h2>
+                        <p>Build from scratch</p>
+                    </div>
+                    <div class="templates-preview">
+                        <div class="template-thumb" data-template="custom-blank">
+                            <div class="thumb-content">
+                                <h4>Blank Canvas</h4>
+                                <div class="thumb-preview blank">
+                                    <div class="blank-icon">+</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-thumb" data-template="custom-columns">
+                            <div class="thumb-content">
+                                <h4>Two Column</h4>
+                                <div class="thumb-preview columns">
+                                    <div class="col"></div>
+                                    <div class="col"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="template-thumb" data-template="custom-kanban">
+                            <div class="thumb-content">
+                                <h4>Kanban Style</h4>
+                                <div class="thumb-preview kanban">
+                                    <div class="kanban-col">
+                                        <div class="kanban-item"></div>
+                                    </div>
+                                    <div class="kanban-col">
+                                        <div class="kanban-item"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Planner Editor -->
+    <div id="page-editor" class="page">
+        <div class="editor-header">
+            <button class="back-btn" onclick="goBack()">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back
+            </button>
+            <h2 class="editor-title">Design Your Study Plan</h2>
+            <div class="header-actions">
+                <button class="action-btn secondary" onclick="toggleSettings()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10 1V4M10 16V19M19 10H16M4 10H1M16.364 16.364L14.243 14.243M5.757 5.757L3.636 3.636M16.364 3.636L14.243 5.757M5.757 14.243L3.636 16.364" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    Settings
+                </button>
+            </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div id="settings-panel" class="settings-panel">
+            <div class="settings-content">
+                <h3>Planner Settings</h3>
+                
+                <div class="settings-group">
+                    <label class="settings-label">
+                        <input type="checkbox" id="enable-logo" onchange="toggleLogoUpload()">
+                        <span>Add Logo</span>
+                    </label>
+                    <div id="logo-upload-section" class="upload-section hidden">
+                        <input type="file" id="logo-input" accept="image/*" onchange="handleLogoUpload(event)">
+                        <label for="logo-input" class="upload-label">Choose Image</label>
+                        <div id="logo-preview" class="logo-preview"></div>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <label class="settings-label">
+                        <input type="checkbox" id="enable-qr" onchange="toggleQRSection()">
+                        <span>Add QR Code</span>
+                    </label>
+                    <div id="qr-section" class="qr-section hidden">
+                        <input type="text" id="qr-url" placeholder="Enter URL or text for QR code" class="input-field">
+                        <input type="text" id="qr-description" placeholder="QR code description" class="input-field">
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <label class="settings-label">Font Family</label>
+                    <select id="font-select" class="input-field" onchange="changePlannerFont()">
+                        <option value="Inter">Inter (Default)</option>
+                        <option value="Arial">Arial</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Tahoma">Tahoma</option>
+                        <option value="SutonnyMJ">Sutonny MJ (Bangla)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="editor-container">
+            <!-- Planner Preview Area -->
+            <div id="planner-preview" class="planner-preview">
+                <!-- Logo will be inserted here if enabled -->
+                <div id="logo-container" class="logo-container hidden"></div>
+                
+                <!-- Dynamic planner content will be inserted here -->
+                <div id="planner-content" class="planner-content"></div>
+
+                <!-- QR Code will be inserted here if enabled -->
+                <div id="qr-container" class="qr-container hidden">
+                    <div id="qr-code"></div>
+                    <p id="qr-desc" class="qr-description"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="action-bar">
+            <div class="action-bar-content">
+                <button class="action-btn primary large" onclick="showDownloadModal()">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 13L6 9M10 13L14 9M10 13V3M17 13V17H3V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Download Planner
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Modal -->
+    <div id="download-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Download Your Planner</h3>
+                <button class="close-modal" onclick="closeDownloadModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>File Name</label>
+                    <input type="text" id="file-name" class="input-field" placeholder="my-study-planner" value="my-study-planner">
+                </div>
+                <div class="download-options">
+                    <button class="download-btn pdf" onclick="downloadAsPDF()">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <rect x="8" y="4" width="24" height="32" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M12 12H28M12 18H28M12 24H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span>Download as PDF</span>
+                    </button>
+                    <button class="download-btn jpg" onclick="downloadAsJPG()">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <rect x="6" y="8" width="28" height="24" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="14" cy="16" r="2" fill="currentColor"/>
+                            <path d="M6 26L12 20L18 26L26 18L34 26V30C34 31.1 33.1 32 32 32H8C6.9 32 6 31.1 6 30V26Z" fill="currentColor"/>
+                        </svg>
+                        <span>Download as JPG</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
